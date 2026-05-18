@@ -1,0 +1,4 @@
+.cache/
+build/
+external/*
+!external/CMakeLists.txt

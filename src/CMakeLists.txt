@@ -1,0 +1,12 @@
+set(BUILD_PROJECTS "" CACHE STRING "Semicolon-separated list of projects to build. Empty means build all.")
+
+file(GLOB children RELATIVE ${CMAKE_CURRENT_SOURCE_DIR} ${CMAKE_CURRENT_SOURCE_DIR}/*)
+foreach(child ${children})
+    if(IS_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/${child})
+        if(EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/${child}/CMakeLists.txt)
+            if("${BUILD_PROJECTS}" STREQUAL "" OR "${child}" IN_LIST BUILD_PROJECTS)
+                add_subdirectory(${child})
+            endif()
+        endif()
+    endif()
+endforeach()

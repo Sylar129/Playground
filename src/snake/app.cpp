@@ -32,13 +32,13 @@ void App::Run() {
 void App::Update() {
   if (lose_) return;
 
-  if (IsKeyPressed(KEY_UP)) {
+  if (IsKeyPressed(KEY_W)) {
     snake_direction_ = Vector2{0, -1};
-  } else if (IsKeyPressed(KEY_DOWN)) {
+  } else if (IsKeyPressed(KEY_S)) {
     snake_direction_ = Vector2{0, 1};
-  } else if (IsKeyPressed(KEY_LEFT)) {
+  } else if (IsKeyPressed(KEY_A)) {
     snake_direction_ = Vector2{-1, 0};
-  } else if (IsKeyPressed(KEY_RIGHT)) {
+  } else if (IsKeyPressed(KEY_D)) {
     snake_direction_ = Vector2{1, 0};
   }
 
@@ -52,6 +52,11 @@ void App::Update() {
       head.y >= kMapSize.y) {
     lose_ = true;
     return;
+  }
+  if (head == food_position_) {
+    snake_length_++;
+    food_position_.x = GetRandomValue(0, kMapSize.x - 1);
+    food_position_.y = GetRandomValue(0, kMapSize.y - 1);
   }
   snake_.push_front(head);
   if (snake_.size() > snake_length_) {
@@ -68,9 +73,16 @@ void App::Draw() {
     EndDrawing();
     return;
   }
+
+  // draw snake
   for (const auto& part : snake_) {
     DrawRectangleV(part * kCellSize, Vector2{20, 20}, DARKGREEN);
   }
+
+  // draw food
+  DrawCircleV(
+      food_position_ * kCellSize + Vector2{kCellSize / 2, kCellSize / 2},
+      kCellSize / 2, RED);
 
   EndDrawing();
 }

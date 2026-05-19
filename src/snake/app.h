@@ -18,5 +18,8 @@ class App {
   std::deque<Vector2> snake_;
   int snake_length_ = 3;
   Vector2 snake_direction_ = Vector2{1, 0};
+
+  Vector2 food_position_ = Vector2{10, 10};
+
   bool lose_ = false;
 };

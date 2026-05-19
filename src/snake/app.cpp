@@ -5,10 +5,11 @@
 #include "raylib.h"
 #include "raymath.h"
 
-constexpr int kScreenWidth = 800;
-constexpr int kScreenHeight = 450;
+constexpr Vector2 kMapSize = {32, 18};
 constexpr int kTargetFPS = 6;
 constexpr int kCellSize = 20;
+constexpr int kScreenWidth = kMapSize.x * kCellSize;
+constexpr int kScreenHeight = kMapSize.y * kCellSize;
 
 App::App() {
   InitWindow(kScreenWidth, kScreenWidth, "Snake");
@@ -47,6 +48,11 @@ void App::Update() {
     lose_ = true;
     return;
   }
+  if (head.x < 0 || head.x >= kMapSize.x || head.y < 0 ||
+      head.y >= kMapSize.y) {
+    lose_ = true;
+    return;
+  }
   snake_.push_front(head);
   if (snake_.size() > snake_length_) {
     snake_.pop_back();
@@ -57,6 +63,11 @@ void App::Draw() {
   BeginDrawing();
   ClearBackground(RAYWHITE);
 
+  if (lose_) {
+    DrawText("You lose!", 190, 200, 20, LIGHTGRAY);
+    EndDrawing();
+    return;
+  }
   for (const auto& part : snake_) {
     DrawRectangleV(part * kCellSize, Vector2{20, 20}, DARKGREEN);
   }

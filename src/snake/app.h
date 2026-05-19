@@ -20,6 +20,6 @@ class App {
   Vector2 snake_direction_ = Vector2{1, 0};
 
   Vector2 food_position_ = Vector2{10, 10};
-
+  int score_ = 0;
   bool lose_ = false;
 };

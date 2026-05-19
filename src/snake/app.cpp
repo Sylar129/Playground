@@ -54,6 +54,7 @@ void App::Update() {
     return;
   }
   if (head == food_position_) {
+    score_++;
     snake_length_++;
     food_position_.x = GetRandomValue(0, kMapSize.x - 1);
     food_position_.y = GetRandomValue(0, kMapSize.y - 1);
@@ -69,7 +70,8 @@ void App::Draw() {
   ClearBackground(RAYWHITE);
 
   if (lose_) {
-    DrawText("You lose!", 190, 200, 20, LIGHTGRAY);
+    DrawText(TextFormat("You lose! Your score: %d", score_), 190, 200, 20,
+             LIGHTGRAY);
     EndDrawing();
     return;
   }

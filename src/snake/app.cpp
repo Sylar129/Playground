@@ -12,7 +12,7 @@ constexpr int kScreenWidth = kMapSize.x * kCellSize;
 constexpr int kScreenHeight = kMapSize.y * kCellSize;
 
 App::App() {
-  InitWindow(kScreenWidth, kScreenWidth, "Snake");
+  InitWindow(kScreenWidth, kScreenHeight, "Snake");
 
   SetTargetFPS(kTargetFPS);
 
@@ -32,13 +32,13 @@ void App::Run() {
 void App::Update() {
   if (lose_) return;
 
-  if (IsKeyPressed(KEY_W)) {
+  if (IsKeyPressed(KEY_W) && snake_direction_ != Vector2{0, 1}) {
     snake_direction_ = Vector2{0, -1};
-  } else if (IsKeyPressed(KEY_S)) {
+  } else if (IsKeyPressed(KEY_S) && snake_direction_ != Vector2{0, -1}) {
     snake_direction_ = Vector2{0, 1};
-  } else if (IsKeyPressed(KEY_A)) {
+  } else if (IsKeyPressed(KEY_A) && snake_direction_ != Vector2{1, 0}) {
     snake_direction_ = Vector2{-1, 0};
-  } else if (IsKeyPressed(KEY_D)) {
+  } else if (IsKeyPressed(KEY_D) && snake_direction_ != Vector2{-1, 0}) {
     snake_direction_ = Vector2{1, 0};
   }
 
@@ -56,8 +56,10 @@ void App::Update() {
   if (head == food_position_) {
     score_++;
     snake_length_++;
-    food_position_.x = GetRandomValue(0, kMapSize.x - 1);
-    food_position_.y = GetRandomValue(0, kMapSize.y - 1);
+    do {
+      food_position_.x = GetRandomValue(0, kMapSize.x - 1);
+      food_position_.y = GetRandomValue(0, kMapSize.y - 1);
+    } while (std::ranges::find(snake_, food_position_) != snake_.end());
   }
   snake_.push_front(head);
   if (snake_.size() > snake_length_) {

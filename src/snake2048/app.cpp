@@ -135,15 +135,29 @@ void App::Step() {
     break; // at most one collision per step
   }
 
-  // Food: new tail segment with food's value
+  // Food: new tail segment with food's value, then chain-merge from tail toward head
   for (auto it = food_.begin(); it != food_.end(); ++it) {
     if (it->col == (int)next.x && it->row == (int)next.y) {
-      // New segment goes after current tail; its depth is tail.depth+1.
-      // After push_front below, history_[tail.depth+1] = current tail position.
       int tail_depth = segments_.back().depth + 1;
       segments_.push_back({it->value, tail_depth});
       food_.erase(it);
       SpawnFood();
+
+      // Chain merge: repeatedly scan tail→head, merge first adjacent equal pair found
+      bool merged = true;
+      while (merged) {
+        merged = false;
+        for (int i = (int)segments_.size() - 1; i >= 1; --i) {
+          if (segments_[i].value == segments_[i - 1].value) {
+            segments_[i - 1].value *= 2;
+            score_ += segments_[i - 1].value;
+            segments_.erase(segments_.begin() + i);
+            if (segments_[0].value >= 2048) state_ = GameState::Won;
+            merged = true;
+            break;
+          }
+        }
+      }
       break;
     }
   }
